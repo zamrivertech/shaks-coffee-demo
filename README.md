@@ -1,125 +1,103 @@
-# GoPerto Suite — Demo Shaks Coffee
+# Shaks Coffee — Demonstração integrada (Português)
 
-**Interactive, Portuguese, static demo** of GoPerto discovery + business POS/inventory + HRMS + ZRT administrator. The three logos are included from the earlier pitch assets.
+## 1. O que contém
 
-## Run locally
-Open `index.html` in a browser (Chrome/Firefox/Edge), or serve the folder with `python3 -m http.server 8000` and open `http://localhost:8000`.
+Protótipo estático, para demonstração, em **português**, com website público (sem conta obrigatória), encomendas online, POS com produtos ilustrados, 12 mesas numeradas, talões de cozinha, talões de venda, gestão da cozinha, entregas, localização GPS voluntária do cliente, zonas/taxas de entrega editáveis, inventário em kg/L/un, receitas de consumo, compras por artigo, fornecedores, movimentos/perdas, contas de clientes e empresas, pontos configuráveis, equipa, assiduidade visual, relatórios e caixa.
 
-## Demo accounts (ALL FICTIONAL — never use a real password)
+**Demonstração, não produção:** valores fictícios, nenhuma cobrança M-Pesa/e-Mola, nenhuma fatura fiscal válida, sem GPS ao vivo do entregador, sem ligação biométrica. A presença de contas de teste e menus restritos não representa autorização segura no servidor.
 
-| Role | Email | Password |
+## 2. Arranque imediato
+
+1. Extraia o ZIP.
+2. Em WSL, abra terminal na pasta com `index.html`.
+3. Execute `python3 -m http.server 8000`.
+4. Aceda a `http://localhost:8000`.
+5. Sem Firebase, as ações guardam os registos no armazenamento local do navegador. O mesmo browser mantém os registos entre sessões, até limpar os dados.
+6. Clique em **Continuar como visitante** para experimentar o website sem registo.
+
+## 3. Contas de demonstração (modo local)
+
+**Palavra-passe para todas: `demo123`**
+
+| Perfil | Email | Acesso |
 |---|---|---|
-| Business | `shaks@demo.test` | `demo123` |
-| Customer | `cliente@demo.test` | `demo123` |
-| Platform Admin | `admin@demo.test` | `demo123` |
+| Proprietário | proprietario@demo.shaks | Todas as áreas |
+| Gestora | gestor@demo.shaks | Gestão operacional, relatórios |
+| Caixa | caixa@demo.shaks | POS, pedidos, caixa limitado, fidelização |
+| Mesa | mesa@demo.shaks | Mesas e pedidos |
+| Cozinha | cozinha@demo.shaks | Ecrã de cozinha e pedidos |
+| Armazém | armazem@demo.shaks | Stock, fornecedores, movimentos |
+| Entregador | entregador@demo.shaks | Pedidos e entregas |
+| Cliente | cliente@demo.shaks | Menu e pedidos de demonstração |
+| Visitante | Sem login | Menu e encomenda online |
 
-You can switch between demo roles in the dashboard top bar. This is **not secure authentication**: anyone can read all demo code and access all fake records.
+## 4. Publicar no GitHub Pages
 
-## Working features
-- Create, view, edit, delete: products, ingredients, recipe ingredients, suppliers, purchases, customers & companies, employees, shifts, offers, product requests, simulated business records.
-- POS checkout: sales history; ingredient quantity deductions based on recipe units; shortage validation; award points; stamps for eligible items; reverse a sale by **annulling** it rather than deleting sales records.
-- Purchase entries increment ingredient stock, purchase edit/delete reverses old stock (guarded against negative inventory).
-- Customers (including companies) receive and redeem points; append-only ledger; customer loyalty view, favourites, product requests, downloadable document attachments.
-- Document vault for scanned **existing** paper invoices (local only, max 1 MB); not fiscal invoice creation.
-- ZRT overview and **fictional** server metrics.
-- JSON export, JSON import and full demo reset.
-- Browser persistence with `localStorage`: reloads retain your changes **in that same browser + origin**.
+1. Crie um **repositório público novo para o protótipo**, nunca misture credenciais de produção.
+2. Coloque `index.html`, `app.js`, `seed.js`, `styles.css`, `firebase.js`, `firebase-config.js`, `assets/` etc. na **raiz do repositório**.
+3. Git: `git add . && git commit -m "Demo Shaks Coffee PT" && git push -u origin main` (ajuste a branch ao seu repositório).
+4. GitHub → Settings → Pages → Deploy from a branch → `main` → `/ (root)` → Save.
+5. Veja o URL em Settings → Pages. Esta publicação é para teste/apresentação, **não para operar vendas reais**.
 
-## GitHub Pages — YES
-1. Create a **new public GitHub repository**, e.g. `goperto-suite-demo`.
-2. Upload **the contents of this ZIP to the repository root** (`index.html`, `app.js`, `styles.css`, `assets/`, `.nojekyll`, `README.md`).
-3. Repository → **Settings → Pages** → Build and deployment: **Deploy from a branch** → branch `main`, folder `/ (root)` → **Save**.
-4. The URL should be `https://YOUR-USERNAME.github.io/goperto-suite-demo/` (replace username).
+## 5. Firebase para sincronizar dispositivos
 
-This is a static site. GitHub Pages cannot run Rails or provide a backend database. **Changes made by one visitor are NOT visible to others**; each browser uses its own local data. Use a real backend (e.g. Rails/PostgreSQL or a securely configured hosted backend) for multi-device shared CRUD and authentication.
+A configuração é **manual** porque só o titular da conta pode criar o projeto Firebase e aceitar as condições.
 
-## Important limitations
-- Demo-only: NOT safe for customer data, real payments, security-sensitive information, real fiscal documents, or production use.
-- Invoice storage does not certify or issue fiscal invoices; compliance with Mozambique Autoridade Tributária must be assessed separately.
-- Points expiry date is recorded on new accruals but **automatic expiry is not implemented**. A production loyalty ledger needs accounting of expiry, refunds, redemptions, authorizations, and anti-fraud controls.
-- Example dataset includes an old earned-points entry with past expiry solely as illustrative data; balances do not automatically expire.
-- The dashboard's profitability is an **ingredient-cost estimate** based on today's recipe costs, not an accounting report.
-- Shared multi-tenant controls, payment processing, stock counting, HR biometric attendance, VPS telemetry, legal invoicing, offline sync/PWA and server authentication are out of scope.
-- The seed purchases are illustrative, not a reconstructed full stock audit; seed inventory is a current snapshot.
-- Do not commit actual passwords, access tokens, customer lists, company records, or scanned invoices to the public GitHub repo.
+1. Aceda a https://console.firebase.google.com e crie um projeto dedicado **apenas à demonstração**.
+2. Em Project settings → Your apps → Web, registe uma aplicação web. Copie `apiKey`, `authDomain`, `projectId`, `appId` para `firebase-config.js`.
+3. Em Build → Authentication → Sign-in method, ative **Email/Password** e **Anonymous**.
+4. Em Authentication → Users, crie as contas de teste dos perfis que utilizará, pelo menos `proprietario@demo.shaks` com a palavra-passe de teste **demo123**, ou atualize as contas locais e remotas para a mesma palavra-passe. Em produção, não publique passwords de contas administrativas.
+5. Em Build → Firestore Database, crie uma base de dados **Standard**. Em Rules cole `firebase.rules.demo.txt` e publique **somente para um projeto inteiramente fictício**.
+6. Confirme em Authentication → Settings → Authorized domains que o domínio `SEU_UTILIZADOR.github.io` está autorizado, se aplicável à configuração do projeto.
+7. Faça `git add . && git commit -m "Configurar demo Firebase" && git push`.
+8. Entre com a conta **Proprietário**. Se o email e password existirem no Firebase, a ligação é automática e inicializa o documento `demos/shaks-coffee` com dados fictícios, se não existir. Também pode ligar por **Definições → Ligar Firebase**. Outros perfis registados no Firebase entram automaticamente e partilham dados.
+9. Num **segundo dispositivo**, abra o link e entre como visitante. Ao abrir o website, o demo autentica anonimamente e recebe atualizações em tempo real. Faça um pedido: o proprietário vê-o no outro dispositivo. Para outro perfil staff, crie a conta de teste correspondente em Firebase Authentication e entre normalmente no segundo aparelho. Se não conseguir autenticar no Firebase, o demo assinala que está em modo local.
 
-Created for a presentation of the GoPerto platform by Zambezi River Technologies.
+### ALERTA DE SEGURANÇA
 
-## Demo v3 — requested updates (December 2026)
+As regras incluídas **autorizam qualquer utilizador autenticado, incluindo visitantes anónimos, a ler/escrever todos os dados do documento de demonstração**. Isso permite demonstrar a sincronização sem servidor, mas **não protege privilégios, dados privados ou transações**. O formulário de login no modo local é ilustrativo e está embutido no JavaScript. Jamais carregar dados reais de clientes, faturas, telefone de pessoas, inventário real, chaves secretas ou informações financeiras nesta demo pública. Para produto real: backend Rails, autorização por organização, autenticação segura, regras específicas, transações, auditoria, pagamentos verificados pelo servidor e controlo de acesso real.
 
-- **Receipt printing:** open a sale, choose **Talão 80 mm / PDF**, then use the browser’s **Print → Save as PDF** or an 80 mm thermal printer. Every receipt visibly reads **DEMONSTRAÇÃO / SEM VALOR FISCAL**. These are *not certified fiscal invoices*.
-- **Picture-based touch POS:** illustrated products on responsive tiles (images included locally, no external photo host); tap tiles to fill cart.
-- **Tablet / phone table ordering:** create orders with employee, table, notes, product pictures, quantities; status flow **Pendente → Em preparação → Pronto → Cobrar no POS → Concluído**. Data stays on the same device/browser; no live cross-device dispatch on GitHub Pages.
-- **HR attendance month view:** select month; each day uses P / A / blank (click to cycle). Printable landscape month view, with example records, weekends shaded. No real biometric synchronization.
-- **Biometric monitoring:** a fictional F22 with simulated Online/Offline toggle and last-contact timestamp. Not a real online status.
-- **Cash till:** cash sales plus opening/entries minus withdrawals; manual movements (create / delete) and running simulated cash amount.
-- **Staff roles:** manager, cashier and table waiter, with configurable access to POS, orders, sales, stock, HR and reports. Sample logins `caixa@demo.test`, `mesa@demo.test`, `gestora@demo.test`, all password `demo123`. **UI-level simulation only**, not real security.
-- **Profit filters:** start/end date, captured estimated sale ingredient costs for new sales, gross contribution, manual operating expenses (create/delete), partial estimated operating result. No taxes or accounting-grade net profit.
-- **Root/admin inventory tier selection:** Basic and Advanced for sample businesses. Advanced enables recipes and supplier purchasing, Basic limits these business navigation features. This is demo entitlements, **not a billing or server-enforced authorization system**.
+### Sincronização e consistência
 
-**Important:** The updated demo is compatible with existing localStorage data from the earlier version. If reusing the repository, replace the old files with all the files in this ZIP, including the new `enhancements.js` and the new SVG illustrations. Refresh the site (hard refresh if cached). Use **Dados da demo → Repor** to reset sample data if desired (it deletes modifications in that browser).
+- O Firebase guarda o estado partilhado num documento Firestore, com escuta de alterações (`onSnapshot`).
+- As alterações remotas usam transações Firestore; isto minimiza colisões, mas a estrutura num documento único é só para demo, com limites de escala e crescimento (limite Firestore por documento).
+- Em modo local, os dados são exclusivos do navegador. Em modo Firebase, todos os utilizadores autorizados pelas regras de demo partilham dados fictícios.
+- Pagamento, GPS do motociclista, biométrico, emissão fiscal, push notifications, créditos contabilísticos e vencimentos **não** são integrações de produção.
 
-## v4 — Papéis e permissões (demonstração)
+## 6. Como apresentar uma história completa
 
-Esta versão inclui `permissions.js` e uma matriz explícita de acesso. **São controlos de apresentação no navegador, não segurança real.** Não introduzir informações verdadeiras nem usar este site para operações reais. Qualquer visitante com DevTools pode alterar localStorage, simular sessões ou ler o código e dados fictícios.
+1. Proprietário → Inventário: veja atum, maionese, pão e seus lotes, custo, quantidade e validade.
+2. Compras: registe uma entrada de stock e número de fatura de exemplo.
+3. Mesa: selecione Mesa 03; em POS escolha Sanduíche de Atum, indique nome, registe.
+4. Cozinha: veja a encomenda, abra **Ordem de cozinha / PDF**, imprima ou guarde PDF.
+5. Avance o pedido pelas etapas até **Concluído**.
+6. Relatórios: veja venda, custo, margem estimada; Inventário: veja matérias-primas consumidas.
+7. Fidelização: veja os pontos do cliente (associado) e configure 500 MT = 5 pontos, máximo 200 pontos ganhos por dia.
+8. Website: sem conta, crie uma encomenda para Matema com morada, M-Pesa simulado; com Firebase ativo observe-a noutro dispositivo.
+9. Entregas: atribua motociclista, veja link para Google Maps e taxas fictícias.
+10. Abra os detalhes da venda para **Talão de venda / PDF**. O talão diz que não é fatura fiscal.
 
-| Perfil | Áreas demonstradas |
-|---|---|
-| Super Admin (`admin@demo.test`) | Visão da plataforma, negócios, estado do serviço, planos de inventário. Não assume a sessão da Shaks. |
-| Gestor Shaks (`shaks@demo.test`) | Todas as operações do negócio, equipa, marketing, caixa, custos, POS e permissões. Não entra na administração da plataforma. |
-| Gestora (`gestora@demo.test`) | Dashboard e operações autorizadas; sem gestão de contas de colaboradores nem administração da plataforma. |
-| Caixa (`caixa@demo.test`) | POS, histórico de vendas, caixa em modo consulta e pedidos. Não vê salários, lucros nem gestão de utilizadores; não anula vendas nem ajusta caixa. |
-| Mesa (`mesa@demo.test`) | Pedidos da mesa, próprios pedidos e produtos; não vê preços de custo, vendas financeiras, salário ou lucro. |
-| Cliente (`cliente@demo.test`) | Site público, favoritos, pontos e documentos do próprio cliente. Nunca entra no POS. |
+## 7. Limitações específicas
 
-Palavra-passe fictícia: `demo123`. O gestor pode editar permissões em **Utilizadores e permissões**; as alterações aplicam-se a sessões de demonstração. Não existem logins seguros, permissões no servidor, serviços biométricos ou emissão fiscal.
+- Faturas fiscais: a impressão é **talão de demonstração não fiscal**; não emite fatura certificada.
+- Impressão: o navegador apresenta Print → Guardar como PDF. Formato do talão térmico 80 mm é aproximação para testes; impressoras reais exigem validação.
+- Zonas: Cidade de Tete, Matema, Chingodzi, Matundo, Moatize — nomes reais; preços/prazos **inventados** para demonstração. Exigem levantamento real de rotas.
+- GPS: o cliente pode consentir captura das suas coordenadas. A posição do motociclista é uma animação/ilustração de demonstração, não rastreamento real.
+- Stock: baixas de receita em ingrediente e movimentações simples, sem custeio FIFO completo, sem contabilização de localizações múltiplas por lote.
+- Compras: um artigo por lançamento. A fatura multilinhas com anexo real exige implementação posterior.
+- Assiduidade: P/A gerada apenas para mostrar visualmente, não eventos biométricos reais.
+- Fidelização: saldos e limites de pontos testáveis. Resgate no pedido usa pontos convertidos em desconto; expiracão está configurável, mas a execução automática do vencimento de pontos **não está implementada**.
+- Pedidos gratuitos, falta de stock e casos de conflito devem ser decididos no levantamento de requisitos. Se não houver stock para concluir um pedido, a alteração é recusada.
+- Cupons e crédito de empresas: demonstrados apenas parcialmente; falta motor completo de dívida/recebimentos.
 
-### Publicar v4 no GitHub Pages
+## 8. Documentação para continuar com Codex
 
-Substitua todos os ficheiros do repositório demo pelos conteúdos deste ZIP, **incluindo `permissions.js`**. Para uma validação limpa das contas e dados, faça um teste em janela anónima. Registos previamente guardados neste mesmo browser poderão manter permissões editadas pelo gestor.
+- `docs/PERGUNTAS_E_REQUISITOS.txt`: questões que Shaks Coffee deve responder antes da construção comercial.
+- `docs/PLANO_CODEX.md`: arquitetura e tarefas propostas para implementação real em Rails.
+- `docs/MANUAL_SHAKS_COFFEE.pdf`: manual de uso e casos de teste para apresentação.
 
----
+Fontes técnicas: https://firebase.google.com/docs/web/setup ; https://firebase.google.com/docs/firestore/quickstart ; https://firebase.google.com/docs/auth/web/start ; https://developers.google.com/maps/documentation/urls/get-started .
 
-## v5 — Ferragem + Village Condominium (adicionado a Shaks Coffee)
+## 9. Verificações
 
-Esta versão mantém a demonstração original da Shaks Coffee e acrescenta **dois cenários independentes** no mesmo site e ficheiro ZIP. Os novos dados ficam guardados no mesmo armazenamento local da demo, mas em tabelas separadas (`ferragem`, `village`).
-
-### Novas contas (senha fictícia `demo123`)
-
-| Email | Acesso |
-| --- | --- |
-| `ferragem@demo.test` | Gestor da Ferragem (POS, artigos, stock, caixa, vendas, margem) |
-| `village@demo.test` | Administração Village (casas, quotas, pagamentos, relatórios) |
-| `morador@demo.test` | Morador da Casa A01 (somente os seus documentos e pagamentos) |
-
-Continuam disponíveis as contas anteriores da Shaks Coffee, funcionários, cliente GoPerto e Super Admin.
-
-### Ferragem
-
-- POS com catálogo ilustrado, carrinho, método de pagamento e venda fictícia.
-- Artigos com CRUD: nome, categoria, preço, custo, quantidade e stock mínimo.
-- A venda desconta stock; anulação repõe quantidades.
-- Histórico de vendas com filtros de datas e opção de impressão de talão de 80 mm / Guardar PDF.
-- Visão geral com saldo de caixa fictício, alertas de stock e relatórios de margem bruta por datas.
-- Artigos com vendas históricas não podem ser eliminados para evitar inconsistências.
-
-### Village Condominium
-
-- Gestão CRUD de casas/unidades e moradores.
-- Quotas mensais por casa (gerar quotas do mês sem duplicar cobranças).
-- Cobranças pontuais, edição e consulta de estados: Pendente, Parcial e Pago.
-- Registo e eliminação de pagamentos fictícios; pagamentos parciais atualizam automaticamente o saldo em dívida.
-- Avisos de cobrança / pro forma e comprovativos internos com impressão ou Guardar como PDF.
-- Conta de morador limitada à Casa A01 e aos seus próprios documentos.
-- Resumo de valores emitidos, pagos e por receber, com filtro de datas.
-
-**Nota fiscal:** O conteúdo da demonstração não emite faturas fiscais oficiais. Os PDFs impressos são documentos internos e pro forma, assinalados como **SEM VALOR FISCAL**. A emissão real de documentos fiscais exige validação legal e implementação adequada.
-
-### Instalação no GitHub Pages
-
-1. Descompacte o ZIP e envie **o conteúdo da pasta extraída** para a raiz do novo repositório GitHub (incluindo `index.html`, `app.js`, `enhancements.js`, `permissions.js`, `suite.js`, `styles.css` e `assets/`).
-2. Em Settings > Pages, selecione `Deploy from a branch`, `main`, `/ (root)`.
-3. Abra o endereço do GitHub Pages e entre com uma das contas fictícias.
-4. Para substituir a demo antiga, basta atualizar os ficheiros. Se um navegador já tiver dados locais antigos, as novas tabelas Ferragem e Village são adicionadas sem eliminar os dados anteriores.
-
-**Limitação:** GitHub Pages é hospedagem estática. Os dados CRUD estão no `localStorage` do browser e **não sincronizam entre dispositivos**. As credenciais são públicas e servem exclusivamente à apresentação. Nunca utilize dados pessoais reais ou pagamentos reais nesta demonstração.
+Consulte `docs/TESTES_REALIZADOS.txt`. Foi efetuado teste de sintaxe, renderização das áreas em DOM simulado e de conclusão de encomenda com baixa de stock; o teste completo em browser real e Firebase ainda precisa de ser feito no ambiente do utilizador.

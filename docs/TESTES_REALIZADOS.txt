@@ -1,0 +1,16 @@
+SHAKS COFFEE — VERIFICAÇÕES TÉCNICAS
+
+1. JavaScript: node --check app.js, seed.js e firebase.js: OK.
+2. Renderização em teste Node com DOM simulado: 15 áreas carregaram sem lançar exceção: painel, POS, mesas, pedidos, cozinha, entregas, inventário, compras, movimentos, fidelização, clientes, relatórios, equipa, definições e website público.
+3. Fluxo de encomenda: pedido PED-1001 avançou de em_preparacao para pronto e concluido, com stockBaixado=true e café 8 kg → 7,964 kg, conforme 2 cappuccinos (18 g × 2): OK.
+4. Manual PDF: produzido e páginas verificadas por renderização.
+5. Arquivo ZIP: integridade verificada após criação.
+
+POR TESTAR MANUALMENTE:
+- Browser real e todos os formulários interativos, em dispositivos móveis e tablets.
+- Configuração externa Firebase, autenticação e sincronização simultânea (necessita de conta Firebase do proprietário).
+- Impressão em impressora térmica 80 mm física.
+- GPS em Tete, zonas e estimativas reais.
+- Qualquer integração real de M-Pesa/e-Mola, fatura fiscal e dispositivo biométrico.
+
+Este ficheiro é um registo transparente de testes, não uma garantia de software de produção.
