@@ -1,16 +1,16 @@
-SHAKS COFFEE — VERIFICAÇÕES TÉCNICAS
+SHAKS COFFEE — VERIFICAÇÕES TÉCNICAS V2
+18 dezembro 2026
 
-1. JavaScript: node --check app.js, seed.js e firebase.js: OK.
-2. Renderização em teste Node com DOM simulado: 15 áreas carregaram sem lançar exceção: painel, POS, mesas, pedidos, cozinha, entregas, inventário, compras, movimentos, fidelização, clientes, relatórios, equipa, definições e website público.
-3. Fluxo de encomenda: pedido PED-1001 avançou de em_preparacao para pronto e concluido, com stockBaixado=true e café 8 kg → 7,964 kg, conforme 2 cappuccinos (18 g × 2): OK.
-4. Manual PDF: produzido e páginas verificadas por renderização.
-5. Arquivo ZIP: integridade verificada após criação.
+PASSARAM:
+- Validação sintática Node.js: app.js, cliente.js, firebase.js, seed.js, sw.js.
+- Teste isolado da lógica de encomenda e dedução de ingredientes: 2 cappuccinos diminuíram café de 8 para 7.964 kg, uma única baixa, pedido concluído.
+- Novo manual PDF gerado e visualmente inspecionado.
+- ZIP e os ficheiros incluídos verificados após empacotamento.
 
-POR TESTAR MANUALMENTE:
-- Browser real e todos os formulários interativos, em dispositivos móveis e tablets.
-- Configuração externa Firebase, autenticação e sincronização simultânea (necessita de conta Firebase do proprietário).
-- Impressão em impressora térmica 80 mm física.
-- GPS em Tete, zonas e estimativas reais.
-- Qualquer integração real de M-Pesa/e-Mola, fatura fiscal e dispositivo biométrico.
+NÃO TESTADOS NESTE AMBIENTE:
+- Navegação completa em browser com todos os perfis (navegador de teste bloqueou URLs locais).
+- Regras Firestore publicadas, registo no Firebase Authentication e sincronização entre dois aparelhos.
+- Teste de impressão na PREMAX PM-RP80 ou outro equipamento físico.
+- Desempenho sob concorrência e segurança de produção.
 
-Este ficheiro é um registo transparente de testes, não uma garantia de software de produção.
+Antes da demonstração pública, executar o fluxo do README com dois dispositivos.

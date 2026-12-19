@@ -1,120 +1,29 @@
-SHAKS COFFEE — QUESTIONÁRIO / NOTAS PARA A PRÓXIMA REUNIÃO
-Data: __________   Responsável: __________
-NOTA: preencher como conseguir. Pode responder em português simples; não precisa estar organizado.
+SHAKS COFFEE — RESUMO DAS DECISÕES E PONTOS A CONFIRMAR
+Data de referência: 18 de dezembro de 2026
+Aplicação: 100% em português. Sem HRMS.
 
-A. OBJETIVO E PRIORIDADES
-1. O que tem de funcionar no primeiro dia? POS, mesas, cozinha, armazém, compras, delivery?
-   Resposta:
-2. Quantas filiais / caixas / tablets / utilizadores em simultâneo?
-   Resposta:
-3. Quais tarefas são urgentes e quais podem entrar numa segunda fase?
-   Resposta:
+CONFIRMADO / PEDIDO PELO UTILIZADOR PARA O DEMO
+- Um restaurante, uma caixa, mesas/tablets e papéis de caixa, gerente, cozinha, empregado e armazém.
+- Sessão de abertura e fecho de caixa; manter crédito e cobranças de dívida separados das vendas novas.
+- POS visual, encomendas das mesas, comanda da cozinha e talão de venda de 80 mm.
+- PREMAX PM-RP80, USB + LAN. Durante a demonstração, o diálogo de impressão é aceitável.
+- Receitas por produto, stock, fornecedor, compras, lotes/validade, perdas/quebras e responsável registado.
+- Fidelização configurável e histórico de pontos; casos de clientes e empresas.
+- Site público de encomendas online com registo de cliente, entregas e confirmação manual dos pagamentos.
+- Conta do proprietário autenticada no Firebase; pedidos por clientes em coleção separada.
+- Endereço, custo e prazo de entrega em Tete são valores de exemplo, não aprovados pelo cliente.
 
-B. CAIXA, VENDAS E CRÉDITO
-4. Que formas de pagamento usam? Numerário, M-Pesa, e-Mola, POS bancário, transferências?
-   Resposta:
-5. Querem integração de pagamento automático, confirmação manual ou ambas?
-   Resposta:
-6. Como funciona uma venda a crédito: para pessoa, empresa, limite, vencimento, autorização?
-   Resposta:
-7. Como separar dívidas recebidas hoje das vendas realizadas hoje?
-   Resposta:
-8. Como funciona fecho do caixa (turnos, fundo inicial, diferenças, responsáveis)?
-   Resposta:
-9. Que talões/recibos usam e qual modelo da impressora térmica, tamanho 58/80 mm?
-   Resposta:
-10. Existe software de faturação fiscal certificado que devemos integrar? Qual?
-    Resposta:
+AINDA A CONFIRMAR COM A SHA(K)S COFFEE
+1. Número de tablets e mesas dentro/fora; equipamento de cozinha e ligação da PM-RP80.
+2. O que impede o fecho do caixa: mesas abertas, encomendas por terminar ou divergências?
+3. Quem aprova desperdícios, quebras e cafés oferecidos; o que fazer com pedidos já preparados?
+4. Mecanismo de reconciliação de carteiras móveis, levantamentos e taxas.
+5. Normas reais de crédito: limites, vencimentos, autorizações, pagamento parcial e estorno.
+6. Tarifas reais de entrega e zonas cobertas; quantidade e regime de estafetas.
+7. Escopo contratual, pagamentos por fases, suporte, alojamento, propriedade intelectual e dados.
+8. Identificação e processo fiscal real: talões internos não substituem faturas fiscais.
 
-C. MESAS E COZINHA
-11. Quantas mesas? Números fixos, juntar mesas, transferir pedido, dividir conta?
-    Resposta:
-12. Que áreas recebem as comandas? Cozinha, padaria, pastelaria, bar, balcão?
-    Resposta:
-13. Querem impressão automática na cozinha ou apenas botão Imprimir?
-    Resposta:
-14. É permitido cancelar artigos após cozinha começar? Quem autoriza?
-    Resposta:
-15. Vendas rápidas exigem nome? Pode vincular cliente depois?
-    Resposta:
-
-D. STOCK, COMPRAS E PERDAS
-16. Onde há stock? Armazém central, câmaras frigoríficas, cozinha, pastelaria, padaria, balcão?
-    Resposta:
-17. Cada produto é gerido por unidade, grama, kg, ml, litro, pacote ou caixa?
-    Resposta:
-18. Querem lotes por validade, FIFO/FEFO, custo médio ou outra regra?
-    Resposta:
-19. Quem solicita, autoriza, entrega e recebe movimentos do armazém?
-    Resposta:
-20. Quem lança a compra? Quem verifica a fatura física contra as linhas recebidas?
-    Resposta:
-21. Quais informações da fatura? Foto/PDF, NUIT, fornecedor, data, artigos, quantidades, IVA?
-    Resposta:
-22. Qual distinção entre quebra, perda, desperdício, vencimento, oferta e furto?
-    Resposta:
-23. Quem aprova uma perda? O valor deve ser registado como custo? Em que contas?
-    Resposta:
-24. Nunca descontar automaticamente salários sem base legal. Como pretendem apurar responsabilidade?
-    Resposta:
-25. Quais receitas / fichas técnicas existem (ex.: cappuccino 18 g de café, 180 ml leite)?
-    Resposta:
-
-E. CLIENTES E FIDELIZAÇÃO
-26. Podem encomendar online sem conta? Que nome, telefone e morada são obrigatórios?
-    Resposta:
-27. Regra de pontos: 500 MT = 5 pontos? 1 ponto vale quantos MT em descontos?
-    Resposta:
-28. Limite de 200 pontos por dia significa pontos ganhos, resgatados, ou ambos?
-    Resposta:
-29. Os pontos expiram? Regras para estornos, ofertas, reembolsos e empresas?
-    Resposta:
-30. Benefícios de clientes habituais: ofertas e cafés grátis precisam de autorização?
-    Resposta:
-31. O cliente pode associar uma compra feita sem conta posteriormente? Quem confirma a identidade?
-    Resposta:
-
-F. ENCOMENDAS ONLINE E ENTREGAS
-32. Quais zonas entregam realmente (Tete, Matema, Chingodzi, Matundo, Moatize etc.)?
-    Resposta:
-33. Quanto custa cada zona e quanto demora preparar/entregar?
-    Resposta:
-34. É preciso cálculo de rota real no mapa ou tarifa fixa por zona?
-    Resposta:
-35. Motociclistas são funcionários ou parceiros? Quantos?
-    Resposta:
-36. Querem GPS ao vivo da moto (com consentimento) ou apenas estados da encomenda?
-    Resposta:
-37. Como validar pagamento M-Pesa / e-Mola e lidar com falhas?
-    Resposta:
-38. A loja aceita pedidos fora do horário? Horário por dia e feriados?
-    Resposta:
-
-G. UTILIZADORES, RELATÓRIOS E SEGURANÇA
-39. Quais perfis existem (proprietário, gestor, caixa, mesa, cozinha, armazém, entregador)?
-    Resposta:
-40. Quem pode ver lucro, custo, salários, cancelamentos, caixa e compras?
-    Resposta:
-41. Relatórios imprescindíveis por dia, semana e mês? Por empregado / artigo / filial?
-    Resposta:
-42. O lucro significa margem bruta dos produtos ou lucro líquido com despesas?
-    Resposta:
-43. Querem RH/biométrico já ou numa fase futura? Modelo de equipamento?
-    Resposta:
-44. Precisam de backup, recuperação, logs de auditoria e acessos a partir de Portugal?
-    Resposta:
-45. Confirmam uso apenas ONLINE, com plano manual se a internet falhar?
-    Resposta:
-
-H. CONTRATO E ENTREGA (PARA DECIDIR DEPOIS DO DEMO)
-46. Quem será dono do código e de componentes reutilizáveis?
-    Resposta:
-47. Quem pagará domínio, VPS, manutenção, gateways, mapas, SMS e suporte anual?
-    Resposta:
-48. Como será aceite cada módulo e quem validará os testes?
-    Resposta:
-
-OBSERVAÇÕES LIVRES:
-
-
-
+RESTRIÇÕES DO DEMO
+- Não efetua pagamentos reais nem imprime automaticamente sem diálogo de navegador.
+- Contas internas são ilustrativas, não permissões Firebase de produção.
+- Dados fictícios. Não inserir informação real de clientes, funcionários ou fornecedores.

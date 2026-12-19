@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function owner() {return request.auth != null && request.auth.uid == 'XWxjr2kgfpQSEleJApYSfr9OEl03';}
+  function signedCustomer() {return request.auth != null && request.auth.token.firebase.sign_in_provider == 'password';}
+  match /demos/shaks-coffee {
+    allow read, write: if owner();
+  }
+  match /publico/catalogo {
+    allow get: if true;
+    allow list: if false;
+    allow create, update: if owner();
+    allow delete: if false;
+  }
+  match /pedidos_online_demo/{pedidoId} {
+    allow create: if signedCustomer()
+      && request.resource.data.keys().hasOnly(['uid','nome','telefone','morada','zona','tipo','metodo','itens','estado','criadoEm','atualizadoEm'])
+      && request.resource.data.keys().hasAll(['uid','nome','telefone','morada','zona','tipo','metodo','itens','estado','criadoEm'])
+      && request.resource.data.uid == request.auth.uid
+      && request.resource.data.estado == 'novo'
+      && request.resource.data.nome is string && request.resource.data.nome.size() >= 2 && request.resource.data.nome.size() <= 100
+      && request.resource.data.telefone is string && request.resource.data.telefone.size() <= 35
+      && request.resource.data.morada is string && request.resource.data.morada.size() <= 240
+      && request.resource.data.zona is string && request.resource.data.zona.size() <= 60
+      && request.resource.data.tipo in ['entrega','levantamento']
+      && request.resource.data.metodo in ['mpesa','emola','numerario']
+      && request.resource.data.itens is list && request.resource.data.itens.size() >= 1 && request.resource.data.itens.size() <= 20;
+    allow get, list: if owner() || (signedCustomer() && resource.data.uid == request.auth.uid);
+    allow update: if owner();
+    allow delete: if false;
+  }
+  match /{document=**} {allow read, write: if false;}
+ }
+}

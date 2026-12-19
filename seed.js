@@ -9,10 +9,10 @@ export const contas = [
  {email:'cliente@demo.shaks',senha:'demo123',nome:'Cliente de exemplo',papel:'cliente'}
 ];
 export const permissoes = {
- proprietario:['painel','pos','mesas','pedidos','cozinha','entregas','inventario','compras','movimentos','fidelizacao','clientes','relatorios','equipa','definicoes','publico'],
- gestor:['painel','pos','mesas','pedidos','cozinha','entregas','inventario','compras','movimentos','fidelizacao','clientes','relatorios','equipa','publico'],
- caixa:['painel','pos','mesas','pedidos','fidelizacao','clientes','publico'],
- mesa:['mesas','pedidos','publico'],
+ proprietario:['painel','caixa','nuvem','pos','mesas','pedidos','cozinha','entregas','inventario','compras','movimentos','fidelizacao','clientes','relatorios','equipa','definicoes','publico'],
+ gestor:['painel','caixa','pos','mesas','pedidos','cozinha','entregas','inventario','compras','movimentos','fidelizacao','clientes','relatorios','equipa','publico'],
+ caixa:['caixa','pos','mesas','pedidos','fidelizacao','clientes','publico'],
+ mesa:['mesas','pos','publico'],
  cozinha:['cozinha','pedidos'],
  armazem:['inventario','compras','movimentos'],
  entregador:['entregas','pedidos'],
@@ -61,6 +61,7 @@ export function dadosIniciais(){
  movimentos:[{id:'MOV-01',data:hoje,tipo:'transferencia',ingrediente:'i4',qtd:1,origem:'Armazém',destino:'Cozinha',responsavel:'Empregado de exemplo',nota:'Transferência demonstrativa'}],
  fidelidade:[{id:'FID-01',data:new Date(Date.now()-86400000).toISOString(),cliente:'c3',tipo:'credito',pontos:320,nota:'Saldo demonstrativo inicial'}],
  caixa:[{id:'CX-01',data:hoje,tipo:'abertura',valor:1500,nota:'Fundo de caixa de exemplo'}],
+ caixaSessoes:[],
  equipa:[{id:'u1',nome:'Gestora de exemplo',papel:'gestor',ativo:true},{id:'u2',nome:'Caixa de exemplo',papel:'caixa',ativo:true},{id:'u3',nome:'Empregado de mesa',papel:'mesa',ativo:true},{id:'u4',nome:'Cozinheiro',papel:'cozinha',ativo:true}],
  despesas:[{id:'D-01',data:hoje,descricao:'Eletricidade (estimativa)',valor:450}],
  alertas:[],historico:[]

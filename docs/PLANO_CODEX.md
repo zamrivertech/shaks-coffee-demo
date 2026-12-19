@@ -1,38 +1,22 @@
-# Plano de implementação posterior — Shaks Coffee
+# Shaks Coffee — plano para Codex / aplicação de produção
 
-**Objetivo:** evoluir de demonstração estática para uma aplicação Rails multiutilizador segura, única, com interfaces públicas e privadas, alojada num VPS próprio.
+Aplicação 100% em português. Sem HRMS. Não importar nomes, dados de vendas ou funcionários reais da empresa.
 
-## Stack proposto
-Ruby on Rails 8, PostgreSQL, Hotwire/Stimulus, autenticação Devise, Pundit/CanCanCan, Active Storage privado, Sidekiq/Solid Queue conforme requisitos e limites de RAM, HTTPS, backups verificados, Sentry/logs, testes Minitest/RSpec. App responsiva e PWA quando a fase web estiver estável.
+## Fase comercial 1 (proposta particular, não incluída no repositório público)
+Autenticação, permissões auditáveis, POS, abertura/fecho de caixa, distinção entre receita e recebimentos de dívidas.
 
-## Domínios candidatos
-`shakscoffee.com` menu/encomendas, `app.shakscoffee.com` gestão, `pos.shakscoffee.com` caixa e mesas; podem partilhar **uma aplicação Rails e uma base de dados** com autorização por função e organização.
+## Demais módulos
+Mesas e comandas da cozinha; stock avançado com lotes por local, FEFO e custos; fornecedores, faturas e perdas; pagamentos a crédito sujeitos a aprovação; fidelização parametrizada; relatórios; website/PWA de clientes, encomendas e entrega.
 
-## Entidades centrais
-User, Role, Permission, Staff, Customer, CompanyAccount, LoyaltyWallet, LoyaltyEntry, Product, MenuCategory, Recipe, RecipeItem, Ingredient, StockLocation, StockLot, StockMovement, Supplier, Purchase, PurchaseLine, InvoiceAttachment, DiningTable, Order, OrderLine, OrderStatusHistory, Payment, CreditAccount, CreditSettlement, DeliveryZone, Delivery, Expense, AuditEvent, Shift, CashDrawerEvent.
+## Critérios de aceitação iniciais
+1. Vários funcionários autenticados realmente, com permissões verificadas no servidor.
+2. Abertura de caixa única por terminal e balanço reconciliado; correções não podem apagar o histórico.
+3. Pedido do tablet é recebido na cozinha; imprimir 80mm sem diálogo por agente local configurado, após teste físico.
+4. Crédito bloqueado antes da aprovação pelo gestor.
+5. Baixa de stock aplicada uma só vez ao servir e associada à receita e lote.
+6. Pedido de cliente autenticado partilhado com o restaurante sem acesso a dados privados.
+7. Recibo interno distinto de fatura fiscal válida; legislação fiscal a confirmar.
+8. Backups automáticos, testes, proteção de dados, auditoria e restauração.
 
-## Regras obrigatórias
-- Impor permissões em servidor; cliente não decide cargos.
-- Pagamentos por webhooks/servidor, idempotência, validação; nunca confiar em comprovativos visuais.
-- Transações atómicas para encomendas, stock, pontos, caixa e pagamentos.
-- Histórico imutável de movimentos; reversões em lançamentos separados, não apagar eventos financeiros.
-- Lotes, validade FEFO/FIFO a confirmar; inventários por localização e transferência com confirmação de recebimento.
-- Separar receita por venda, caixa e contas a receber; o pagamento de dívida antiga não gera venda nova.
-- Controlar custos de receitas e margem; lucro líquido precisa despesas e encargos reais.
-- Não descontar salário automaticamente por quebra; registar ocorrência e tramitar autorização conforme legislação aplicável.
-- Fiscalidade: confirmar exigências de faturação certificada com contabilista e AT; nunca chamar a um talão de teste "fatura" fiscal.
-- Dados pessoais sensíveis protegidos, permissões de acesso e retenção, backups com encriptação.
-
-## Milestones de Codex
-1. Revisar PERGUNTAS_E_REQUISITOS.txt e converter em critérios de aceitação testáveis.
-2. Rails scaffold com autenticação, roles, layout, seeds e testes de permissão.
-3. Cadastro de produtos, matérias-primas, lotes, localizações e receitas.
-4. Compras multiartigos, anexos privados, movimentos auditados.
-5. POS, mesas, cozinha, pagamentos separados e impressão 80mm; testes em transações.
-6. Online ordering público sem conta; zona, morada, ordem, status, email/WhatsApp opcionais.
-7. Entregas, perfis de motociclista, mapas/prazos parametrizados.
-8. Fidelização configurável: pontos por montante, teto diário, resgate, estorno, vencimento e histórico.
-9. Relatórios financeiros, caixa, custos, margem, crédito e pagamentos de dívida.
-10. PWA, observabilidade, backup, privacidade, segurança, aceitação e deploy.
-
-**Instrução para Codex:** não copiar cegamente o `app.js` do demo como código de produção. Usar o demo apenas como protótipo de fluxos e a lista de perguntas como referência para requisitos. Nunca criar chaves reais no repositório.
+## Questões por confirmar na reunião
+Número/modelo de impressoras e tablets; regras do fecho de caixa; cancelamento após confeção; aprovações de incidentes; zonas e custos reais de entregas; preços e prazos; responsabilidades contratuais.
